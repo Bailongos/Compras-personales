@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Purchase {
+  id               String   @id @default(uuid())
+  product          String
+  card             String
+  merchant         String   @default("")
+  price            Float
+  bonusRate        Float    @default(0)
+  installments     String   @default("Contado")
+  purchaseDate     String   @default("")
+  estimatedArrival String   @default("")
+  status           String   @default("comprado")
+  carrier          String   @default("")
+  trackingCode     String   @default("")
+  notes            String   @default("")
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
